@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d1b">
+  <meta name="description" content="RL Maze Explorer — a neon maze adventure inspired by reinforcement learning.">
+  <title>RL Maze Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="RL Maze Explorer home">
+      <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+      <span>RL <b>MAZE</b><small>EXPLORER</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="online-dot"></span><span class="top-status">LOCAL SESSION</span>
+      <button class="icon-btn" id="soundToggle" aria-label="Toggle sound" title="Toggle sound">♫</button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro-row">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-line"></span> THE REINFORCEMENT LEARNING ARCADE</div>
+        <h1>Find your <span>way out.</span></h1>
+        <p class="intro-copy">Think ahead. Collect rewards. Master the maze.</p>
+      </div>
+      <div class="level-chip"><span class="chip-icon">✦</span><div><small>YOUR MISSION</small><strong id="missionText">Reach the portal</strong></div></div>
+    </section>
+
+    <section class="game-layout" aria-label="Maze game">
+      <div class="game-panel">
+        <div class="game-toolbar">
+          <div class="level-heading"><span class="level-kicker">CURRENT LEVEL</span><strong id="levelName">01 <i>/ 05</i></strong></div>
+          <div class="progress-wrap"><div class="progress-meta"><span>LEVEL PROGRESS</span><b id="progressText">1 of 5</b></div><div class="progress-track"><div id="progressFill"></div></div></div>
+          <button class="pause-btn" id="pauseBtn"><span id="pauseIcon">Ⅱ</span> <span id="pauseLabel">PAUSE</span></button>
+        </div>
+        <div class="maze-stage" id="mazeStage">
+          <canvas id="mazeCanvas" aria-label="Maze game board. Use arrow keys or WASD to move."></canvas>
+          <div class="stage-hint" id="stageHint"><span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span><span>or arrow keys to move</span></div>
+          <div class="stage-overlay" id="stageOverlay">
+            <div class="overlay-card">
+              <div class="overlay-symbol" id="overlaySymbol">✦</div>
+              <div class="eyebrow" id="overlayEyebrow">READY, EXPLORER?</div>
+              <h2 id="overlayTitle">The maze awaits.</h2>
+              <p id="overlayText">Navigate the corridors, collect energy orbs, and find the glowing exit.</p>
+              <button class="primary-btn" id="overlayAction">PLAY NOW <span>↗</span></button>
+            </div>
+          </div>
+          <div class="toast" id="toast" role="status"></div>
+        </div>
+        <div class="mobile-controls" aria-label="Touch controls">
+          <button data-dir="up" aria-label="Move up">↑</button>
+          <div><button data-dir="left" aria-label="Move left">←</button><button data-dir="down" aria-label="Move down">↓</button><button data-dir="right" aria-label="Move right">→</button></div>
+        </div>
+        <div class="game-footer">
+          <div class="legend"><span><i class="legend-player"></i> YOU</span><span><i class="legend-orb"></i> ENERGY ORB</span><span><i class="legend-goal"></i> PORTAL</span></div>
+          <button class="text-btn" id="restartBtn">↻ RESTART LEVEL</button>
+        </div>
+      </div>
+
+      <aside class="side-column">
+        <div class="stats-grid">
+          <article class="stat-card score-card"><div class="stat-label">TOTAL SCORE <span>✧</span></div><strong id="scoreValue">0000</strong><small>BEST <b id="bestValue">0000</b></small></article>
+          <article class="stat-card"><div class="stat-label">TIME LEFT <span>◷</span></div><strong id="timeValue">01:30</strong><small class="subtle">LEVEL COUNTDOWN</small></article>
+          <article class="stat-card"><div class="stat-label">MOVES <span>⌁</span></div><strong id="movesValue">000</strong><small class="subtle">STEPS TAKEN</small></article>
+          <article class="stat-card"><div class="stat-label">LIVES <span>♥</span></div><strong class="lives-value" id="livesValue">♥ ♥ ♥</strong><small class="subtle">WALL BUMPS COST A LIFE</small></article>
+        </div>
+        <div class="objective-card">
+          <div class="card-topline"><span>LEVEL OBJECTIVE</span><span class="objective-badge">ACTIVE</span></div>
+          <h3>Reach the portal</h3>
+          <p>Collect the glowing orbs on your way to earn bonus points.</p>
+          <div class="objective-progress"><div><span>ORBS COLLECTED</span><b id="orbCount">0 / 0</b></div><div class="mini-track"><i id="orbFill"></i></div></div>
+        </div>
+        <div class="tip-card"><span class="tip-icon">⌘</span><div><b>EXPLORER TIP</b><p id="tipText">Every move is a decision. Plan your route before you rush.</p></div></div>
+      </aside>
+    </section>
+
+    <section class="learning-section">
+      <div class="learning-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> BEHIND THE GAME</div><h2>So, where's the <span>AI?</span></h2></div><p>This maze is a hands-on way to understand the building blocks of Reinforcement Learning.</p></div>
+      <div class="rl-grid">
+        <article class="rl-card"><span class="rl-number">01</span><div class="rl-icon agent-icon">◎</div><h3>Agent</h3><p>You are the agent. You observe the maze and decide what to do next.</p></article>
+        <article class="rl-card"><span class="rl-number">02</span><div class="rl-icon environment-icon">▦</div><h3>Environment</h3><p>The maze is your environment: walls, paths, orbs, and the exit.</p></article>
+        <article class="rl-card"><span class="rl-number">03</span><div class="rl-icon state-icon">⌖</div><h3>State</h3><p>Your state is your current position in the maze (row and column).</p></article>
+        <article class="rl-card"><span class="rl-number">04</span><div class="rl-icon action-icon">↗</div><h3>Action</h3><p>Each choice is an action: move up, down, left, or right.</p></article>
+        <article class="rl-card"><span class="rl-number">05</span><div class="rl-icon reward-icon">✧</div><h3>Reward</h3><p>Orbs and the exit give positive rewards. Wall bumps cost points and a life.</p></article>
+        <article class="rl-card"><span class="rl-number">06</span><div class="rl-icon policy-icon">⌁</div><h3>Policy</h3><p>Your policy is your strategy: the way you choose actions to reach the goal.</p></article>
+      </div>
+      <div class="reward-note"><span>RL REWARD SIGNAL</span><b>+25</b> orb collected <i>·</i> <b>+100</b> portal reached <i>·</i> <b>−5</b> wall bump <i>·</i> <b>−1</b> each move</div>
+    </section>
+    <footer><span>RL MAZE EXPLORER</span><span>LEARN BY PLAYING <i>✦</i></span><span>BUILT FOR CURIOUS MINDS</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
